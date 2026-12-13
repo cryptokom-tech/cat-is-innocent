@@ -249,12 +249,16 @@ def scene():
     cv.arc(fx - 76, fy + 8, 15, math.radians(250), math.radians(20), 6, DARK)
     cv.arc(fx + 10, fy - 62, 26, math.radians(200), math.radians(340), 6, WATER_D)
     cv.arc(fx + 55, fy - 78, 20, math.radians(200), math.radians(340), 6, WATER_D)
+    # splash droplets flung off the flopping fish (the flop reads in motion)
+    for dx, dy, r in ((fx + 96, fy - 96, 7), (fx + 128, fy - 66, 5),
+                      (fx + 62, fy - 110, 6)):
+        cv.circle(dx, dy, r, WATER_D)
     # water droplets
     for dx, dy, r in ((180, 760, 9), (230, 800, 7), (600, 860, 8)):
         cv.circle(dx, dy, r, WATER_D)
     # --- the giveaway: wet pawprint trail, puddle -> cat's paws ---
     for (px, py, s) in ((540, 885, 1.25), (590, 925, 1.2), (640, 890, 1.15),
-                        (685, 930, 1.1)):
+                        (685, 930, 1.1), (722, 952, 1.05)):
         pawprint(cv, px, py, s, PRINT)
     # --- the suspect: perfectly innocent ---
     cat(cv, 760, 985, s=0.92)
